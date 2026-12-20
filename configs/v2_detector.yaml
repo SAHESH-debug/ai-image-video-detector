@@ -1,0 +1,69 @@
+project:
+  experiment_name: v2_detector
+  seed: 42
+  device: cuda
+  amp_dtype: bfloat16
+  weights_dir: weights
+  results_dir: results
+  runs_dir: runs
+
+data:
+  csv_dir: data/csv
+  csv_prefix: v2_
+  image_size: 64
+  crop_mode: native
+  crops_per_image: 2
+  bank_dir: data/crop_bank
+  num_workers: 2
+  pin_memory: true
+  persistent_workers: true
+
+aug:
+  reencode_p_jpeg: 0.5
+  reencode_p_h264: 0.2
+  blur_p: 0.3
+  sharpen_p: 0.3
+  brightness_jitter: 0.12
+  contrast_jitter: 0.10
+  bandlimit_p: 0.5
+  bandlimit_r_range: [16.0, 32.0]
+
+model:
+  in_channels: 3
+  patch_size: 4
+  embed_dim: 192
+  depth: 6
+  num_heads: 3
+  mlp_ratio: 4.0
+  drop_path: 0.0
+  r0: 16.0
+  sim_mode: per_patch
+  context_dim: 64
+  context_dropout: 0.5
+  head_hidden_dim: 128
+  head_dropout: 0.3
+  use_similarity: true
+  use_context: true
+
+train:
+  epochs: 30
+  batch_size: 128
+  grad_accum_steps: 2
+  lr: 0.001
+  min_lr: 0.000001
+  weight_decay: 0.0001
+  optimizer: adamw
+  momentum: 0.9
+  early_stopping_patience: 7
+  variant: robust
+  backbone_checkpoint: weights/v2_mfm_tinyvit_best.pt
+  random_backbone: false
+  partial_finetune: false
+  finetune_blocks: 2
+  finetune_lr: 0.00001
+
+infer:
+  n_crops: 16
+  agg: trimmed_mean
+  thresholds_file: weights/v2_detector_thresholds.json
+  uncertainty_margin: 0.01  # Around the active decision threshold

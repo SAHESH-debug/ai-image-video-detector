@@ -1,0 +1,44 @@
+project:
+  experiment_name: v2_mfm_pretrain
+  seed: 42
+  device: cuda
+  amp_dtype: bfloat16
+  weights_dir: weights
+  results_dir: results
+  runs_dir: runs
+
+data:
+  csv_dir: data/csv
+  csv_prefix: v2_
+  image_size: 64
+  crop_mode: native
+  crops_per_image: 2
+  bank_dir: data/crop_bank
+  mfm_filler_bank_dir: data/mfm_filler_bank
+  mfm_filler_max: 36498
+  num_workers: 2
+  pin_memory: true
+  persistent_workers: true
+
+model:
+  in_channels: 3
+  patch_size: 4
+  embed_dim: 192
+  depth: 6
+  num_heads: 3
+  mlp_ratio: 4.0
+  drop_path: 0.1
+
+mfm:
+  epochs: 30
+  batch_size: 64
+  lr: 0.001
+  min_lr: 0.000001
+  weight_decay: 0.05
+  betas: [0.9, 0.95]
+  warmup_epochs: 3
+  mask_radius_min: 8.0
+  mask_radius_max: 24.0
+  pixel_l1_weight: 0.1
+  vis_every: 5
+  checkpoint_out: weights/v2_mfm_tinyvit.pt

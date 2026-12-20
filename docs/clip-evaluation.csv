@@ -1,0 +1,13 @@
+sample,method,real,ai,correct_real,correct_ai,accuracy_percent
+calibration,previous,16,16,15,6,65.62
+calibration,sequence,16,16,16,12,87.5
+test,previous,24,24,19,9,58.33
+test,sequence,24,24,24,19,89.58
+demo_test,previous,4,4,4,2,75.0
+demo_test,sequence,4,4,4,3,87.5
+audit,previous,20,20,18,5,57.5
+audit,sequence,20,20,20,14,85.0
+fresh,previous,20,20,19,4,57.5
+fresh,sequence,20,20,19,12,77.5
+compressed,previous,20,20,18,6,60.0
+compressed,sequence,20,20,18,15,82.5
